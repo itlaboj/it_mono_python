@@ -1,0 +1,97 @@
+#商品テーブルの作成
+CREATE TABLE products(
+	id CHAR(3) PRIMARY KEY,
+	name VARCHAR(20),
+	price INT
+);
+
+#都道府県テーブルの作成
+CREATE TABLE prefectures(
+	id CHAR(2) PRIMARY KEY,
+	name VARCHAR(20)
+);
+
+#顧客テーブルの作成
+CREATE TABLE customers(
+	id CHAR(4) PRIMARY KEY,
+	name VARCHAR(20),
+	pref_id CHAR(2),
+	FOREIGN KEY(pref_id) REFERENCES prefectures(id)
+);
+
+#購入テーブルの作成
+CREATE TABLE purchases(
+	customer_id CHAR(4),
+	product_id CHAR(3),
+	quantity INT,
+	PRIMARY KEY(customer_id, product_id),
+	FOREIGN KEY(customer_id) REFERENCES customers(id),
+	FOREIGN KEY(product_id) REFERENCES products(id)
+);
+
+#商品テーブルにレコードを登録
+INSERT INTO products VALUES('001', 'みかん', 200);
+INSERT INTO products VALUES('002', 'りんご', 300);
+INSERT INTO products VALUES('003', 'いちご', 500);
+INSERT INTO products VALUES('004', 'ぶどう', 550);
+INSERT INTO products VALUES('005', 'メロン', 2500);
+
+#都道府県テーブルにレコードを登録
+INSERT INTO prefectures VALUES('01', '北海道');
+INSERT INTO prefectures VALUES('02', '青森県');
+INSERT INTO prefectures VALUES('03', '秋田県');
+INSERT INTO prefectures VALUES('04', '山形県');
+INSERT INTO prefectures VALUES('05', '岩手県');
+INSERT INTO prefectures VALUES('06', '宮城県');
+INSERT INTO prefectures VALUES('07', '福島県');
+INSERT INTO prefectures VALUES('08', '群馬県');
+INSERT INTO prefectures VALUES('09', '栃木県');
+INSERT INTO prefectures VALUES('10', '茨城県');
+INSERT INTO prefectures VALUES('11', '千葉県');
+INSERT INTO prefectures VALUES('12', '埼玉県');
+INSERT INTO prefectures VALUES('13', '東京都');
+INSERT INTO prefectures VALUES('14', '神奈川県');
+INSERT INTO prefectures VALUES('15', '山梨県');
+INSERT INTO prefectures VALUES('16', '長野県');
+INSERT INTO prefectures VALUES('17', '新潟県');
+INSERT INTO prefectures VALUES('18', '富山県');
+INSERT INTO prefectures VALUES('19', '石川県');
+INSERT INTO prefectures VALUES('20', '福井県');
+INSERT INTO prefectures VALUES('21', '静岡県');
+INSERT INTO prefectures VALUES('22', '愛知県');
+INSERT INTO prefectures VALUES('23', '岐阜県');
+INSERT INTO prefectures VALUES('24', '三重県');
+INSERT INTO prefectures VALUES('25', '滋賀県');
+INSERT INTO prefectures VALUES('26', '京都府');
+INSERT INTO prefectures VALUES('27', '大阪府');
+INSERT INTO prefectures VALUES('28', '兵庫県');
+INSERT INTO prefectures VALUES('29', '奈良県');
+INSERT INTO prefectures VALUES('30', '和歌山県');
+INSERT INTO prefectures VALUES('31', '岡山県');
+INSERT INTO prefectures VALUES('32', '広島県');
+INSERT INTO prefectures VALUES('33', '山口県');
+INSERT INTO prefectures VALUES('34', '島根県');
+INSERT INTO prefectures VALUES('35', '鳥取県');
+INSERT INTO prefectures VALUES('36', '香川県');
+INSERT INTO prefectures VALUES('37', '徳島県');
+INSERT INTO prefectures VALUES('38', '愛媛県');
+INSERT INTO prefectures VALUES('39', '高知県');
+INSERT INTO prefectures VALUES('40', '福岡県');
+INSERT INTO prefectures VALUES('41', '大分県');
+INSERT INTO prefectures VALUES('42', '宮崎県');
+INSERT INTO prefectures VALUES('43', '佐賀県');
+INSERT INTO prefectures VALUES('44', '長崎県');
+INSERT INTO prefectures VALUES('45', '熊本県');
+INSERT INTO prefectures VALUES('46', '鹿児島県');
+INSERT INTO prefectures VALUES('47', '沖縄県');
+
+#顧客テーブルにレコードを登録
+INSERT INTO customers VALUES('0001', '山田', '01');
+INSERT INTO customers VALUES('0002', '鈴木', '02');
+INSERT INTO customers VALUES('0003', '佐藤', '46');
+INSERT INTO customers VALUES('0004', 'スミス', NULL);
+
+#購入テーブルにレコードを登録
+INSERT INTO purchases VALUES('0001', '001', 1);
+INSERT INTO purchases VALUES('0001', '002', 3);
+INSERT INTO purchases VALUES('0002', '003', 4);

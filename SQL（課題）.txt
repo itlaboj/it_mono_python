@@ -1,0 +1,11 @@
+#日記テーブルの作成
+CREATE TABLE diaries(
+	no INT PRIMARY KEY AUTO_INCREMENT,
+	date CHAR(10),
+	content VARCHAR(100)
+);
+
+#日記テーブルにレコードを登録
+INSERT INTO diaries(date, content) VALUES('2025-01-04', 'ディズニーランドに行った。');
+INSERT INTO diaries(date, content) VALUES('2025-04-01', '入社式に行った。');
+INSERT INTO diaries(date, content) VALUES('2025-05-05', '北海道に旅行に行った。');
