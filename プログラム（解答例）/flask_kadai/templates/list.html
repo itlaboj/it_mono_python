@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>日記アプリ</title>
+</head>
+<body>
+    <h1>日記アプリ</h1>
+    <hr>
+
+    <a href="/regist">新規登録</a>
+    <table border="1">
+        <tr>
+            <th>番号</th>
+            <th>日付</th>
+            <th>内容</th>
+            <th></th>
+            <th></th>
+        </tr>
+        {% for diary in diaries %}
+            <tr>
+                <td>{{ diary.no }}</td>
+                <td>{{ diary.date }}</td>
+                <td>{{ diary.content }}</td>
+                <td><a href="/edit?no={{ diary.no }}">編集</a></td>
+                <td><a href="/delete?no={{ diary.no }}">削除</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
